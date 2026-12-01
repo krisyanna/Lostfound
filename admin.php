@@ -5,20 +5,20 @@ need('admin');
 $t  = $_GET['t'] ?? 'dash';
 $ST = ['Lost', 'Found', 'Claimed', 'Returned'];
 
-/* ================= Handle form submissions ================= */
+/*Handle form submissions*/
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     chk();
     $a  = $_POST['a'] ?? '';
     $id = (int)($_POST['id'] ?? 0);
 
-    // --- Update item status / verification ---
+    //Update item status / verification
     if ($a === 'item' && in_array($_POST['status'] ?? '', $ST, true)) {
         db()->prepare('UPDATE items SET status=?, verified=? WHERE id=?')
             ->execute([$_POST['status'], isset($_POST['verified']) ? 1 : 0, $id]);
         logit('item_updated', tno($id) . ' ' . $_POST['status']);
         flash('Item updated.');
 
-    // --- Approve / reject a claim ---
+    //Approve / reject a claim 
     } elseif ($a === 'claim') {
         $ap = isset($_POST['ok']);
         $rm = clean($_POST['remarks'] ?? '', 255);
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('Claim ' . ($ap ? 'approved.' : 'rejected.'));
         }
 
-    // --- Create / edit a user account ---
+    //Create / edit a user account
     } elseif ($a === 'user') {
         $un  = clean($_POST['username'] ?? '', 40);
         $n   = clean($_POST['name'] ?? '', 100);
@@ -80,7 +80,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('Account saved.');
         }
 
-    // --- Add a category ---
     } elseif ($a === 'cat') {
         $n = clean($_POST['name'] ?? '', 60);
         if ($n) {
@@ -92,8 +91,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 flash('Category already exists.');
             }
         }
-
-    // --- Delete a category ---
     } elseif ($a === 'catdel') {
         try {
             db()->prepare('DELETE FROM categories WHERE id=?')->execute([$id]);
@@ -108,7 +105,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-/* ================= Page ================= */
 $n = fn($k, $l) => '<a href="?t=' . $k . '"' . ($t === $k ? ' class="on"' : '') . '>' . $l . '</a>';
 
 head('Admin');
