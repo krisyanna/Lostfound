@@ -93,17 +93,10 @@ main {
     font: 700 1.25rem/1.1 var(--serif);
 }
 
-.brand i {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: var(--g);
-    color: var(--gold);
-    border: 3px solid var(--gold);
-    display: grid;
-    place-items: center;
-    font: 700 .8rem Georgia, serif;
-    font-style: normal;
+.brand img {
+    height: 54px;
+    width: auto;
+    display: block;
 }
 
 .brand small {

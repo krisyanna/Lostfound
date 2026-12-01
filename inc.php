@@ -166,7 +166,7 @@ function head($title, $print = false)
     // White header
     echo '<header class="top">'
         . '<a class="brand" href="index.php">'
-        . '<i>CvSU</i>'
+        . '<img src="logo.png" alt="Cavite State University seal" height="54">'
         . '<span>Lost &amp; Found<small>Cavite State University · Indang</small></span>'
         . '</a>';
 

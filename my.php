@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-/* ================= Load page data ================= */
+/*Load page data*/
 $a = db()->prepare('SELECT * FROM users WHERE id=?');
 $a->execute([$u['id']]);
 $me = $a->fetch();
